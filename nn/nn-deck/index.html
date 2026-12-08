@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificial Neural Networks — From Zero to Hero</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<!-- third-party, bundled locally (offline) -->
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+
+<!-- mathematical engine: no UI code -->
+<script src="math/validate.js"></script><script src="math/scalar.js"></script>
+<script src="math/vector.js"></script>
+<script src="math/matrix.js"></script>
+<script src="math/activation.js"></script>
+<script src="math/loss.js"></script>
+<script src="math/derivative.js"></script>
+<script src="math/gradient.js"></script>
+<script src="math/network.js"></script>
+<script src="math/optimizer.js"></script>
+<script src="math/statistics.js"></script>
+<script src="math/part01.js"></script>
+<script src="math/part02.js"></script>
+<script src="math/part02b.js"></script>
+<script src="math/part03.js"></script>
+<script src="math/part04.js"></script>
+<script src="math/part05.js"></script>
+<script src="math/part06.js"></script>
+<script src="math/part07.js"></script>
+<script src="math/part08.js"></script>
+<script src="math/part09.js"></script>
+<script src="math/part10.js"></script>
+<script src="math/part10b.js"></script>
+<script src="math/part11.js"></script>
+
+<!-- single sources of truth -->
+<script src="data/houses.js"></script>
+<script src="data/casestudy.js"></script>
+<script src="data/part01.js"></script>
+<script src="data/part02.js"></script>
+<script src="data/part02b.js"></script>
+<script src="data/part03.js"></script>
+<script src="data/part04.js"></script>
+<script src="data/part05.js"></script>
+<script src="data/part06.js"></script>
+<script src="data/part07.js"></script>
+<script src="data/part08.js"></script>
+<script src="data/part09.js"></script>
+<script src="data/part10.js"></script>
+<script src="data/part10b.js"></script>
+<script src="data/part11.js"></script>
+<script src="data/glossary.js"></script>
+<script src="data/curriculum.js"></script>
+
+<!-- presentation layer -->
+<script src="js/plot.js"></script>
+<script src="js/components.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/deck.js"></script>
+
+<!-- chapters (one file each, in order) -->
+<script src="slides/c00.js"></script>
+<script src="slides/c01.js"></script>
+<script src="slides/c02.js"></script>
+<script src="slides/c03.js"></script>
+<script src="slides/c04.js"></script>
+<script src="slides/c05.js"></script>
+<script src="slides/c06.js"></script>
+<script src="slides/c07.js"></script>
+<script src="slides/c08.js"></script>
+<script src="slides/c09.js"></script>
+<script src="slides/c10.js"></script>
+<script src="slides/c11.js"></script>
+<script src="slides/c12.js"></script>
+<script src="slides/c13.js"></script>
+<script src="slides/c14.js"></script>
+<script src="slides/c15.js"></script>
+<script src="slides/c16.js"></script>
+<script src="slides/c17.js"></script>
+<script src="slides/c18.js"></script>
+<script src="slides/c19.js"></script>
+<script src="slides/c20.js"></script>
+<script src="slides/c21.js"></script>
+<script src="slides/c22.js"></script>
+<script src="slides/c23.js"></script>
+<script src="slides/c24.js"></script>
+<script src="slides/c25.js"></script>
+<script src="slides/c26.js"></script>
+<script src="slides/c27.js"></script>
+<script src="slides/c28.js"></script>
+<script src="slides/c29.js"></script>
+<script src="slides/c30.js"></script>
+<script src="slides/c31.js"></script>
+<script src="slides/c32.js"></script>
+<script src="slides/c33.js"></script>
+<script src="slides/c34.js"></script>
+<script src="slides/c35.js"></script>
+<script src="slides/c36.js"></script>
+<script src="slides/c37.js"></script>
+<script src="slides/c38.js"></script>
+<script src="slides/c39.js"></script>
+<script src="slides/c40.js"></script>
+<script src="slides/c41.js"></script>
+<script src="slides/c42.js"></script>
+<script src="slides/c43.js"></script>
+<script src="slides/c44.js"></script>
+<script src="slides/c45.js"></script>
+<script src="slides/c46.js"></script>
+<script src="slides/c47.js"></script>
+<script src="slides/c48.js"></script>
+<script src="slides/c49.js"></script>
+<script src="slides/c50.js"></script>
+<script src="slides/c51.js"></script>
+<script src="slides/c52.js"></script>
+<script src="slides/c53.js"></script>
+<script src="slides/c54.js"></script>
+<script src="slides/c55.js"></script>
+<script src="slides/c56.js"></script>
+<script src="slides/c57.js"></script>
+<script src="slides/c58.js"></script>
+<script src="slides/c59.js"></script>
+<script src="slides/c60.js"></script>
+<script src="slides/c61.js"></script>
+<script src="slides/c62.js"></script>
+<script src="slides/c63.js"></script>
+<script src="slides/c64.js"></script>
+<script src="slides/c65.js"></script>
+<script src="slides/c66.js"></script>
+<script src="slides/c67.js"></script>
+<script src="slides/c68.js"></script>
+<script src="slides/c69.js"></script>
+<script src="slides/c70.js"></script>
+<script src="slides/c71.js"></script>
+<script src="slides/c72.js"></script>
+<script src="slides/c73.js"></script>
+<script src="slides/c74.js"></script>
+<script src="slides/c75.js"></script>
+<script src="slides/c76.js"></script>
+<script src="slides/c77.js"></script>
+<script src="slides/c78.js"></script>
+<script src="slides/c79.js"></script>
+<script src="slides/c80.js"></script>
+
+<script>Deck.start();</script>
+</body>
+</html>
