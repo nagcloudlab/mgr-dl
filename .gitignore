@@ -2,3 +2,4 @@
 node_modules/
 nn/nn-deck/tests/screenshots/
 nn/nn-deck/tests/output/
+venv/
