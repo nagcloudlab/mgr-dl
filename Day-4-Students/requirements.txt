@@ -1,9 +1,0 @@
-# Day 4 (students) · Generative AI: conversation, context, RAG and agents
-#   pip install -r requirements.txt
-# Then choose the provider in config.py ("ollama" or "gemini"). See README.md.
-
-langchain-core>=0.3,<2           # messages, tools, in-memory vector store
-langchain-text-splitters>=0.3,<2 # MarkdownHeaderTextSplitter (chunking by section)
-langchain-ollama>=0.3,<2         # PROVIDER = "ollama": ChatOllama + OllamaEmbeddings
-langchain-google-genai>=2,<5     # PROVIDER = "gemini": ChatGoogleGenerativeAI + embeddings
-numpy                            # needed by the in-memory vector store (similarity search)
