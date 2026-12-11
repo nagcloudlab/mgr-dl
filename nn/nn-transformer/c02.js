@@ -33,7 +33,7 @@
   }
   Deck.slide(T.process({
     title: 'Text → numbers in three steps',
-    steps: [{ h: 'Tokenise', d: '“Transformers read…” → Transform · ers · read …', icon: 'names', kind: 'data' }, { h: 'Embed', d: 'each token → a vector of numbers', icon: 'vector', kind: 'ai' }, { h: 'Add positions', d: 'so word order is not lost', icon: 'layers', kind: 'ctl' }],
+    steps: [{ h: 'Tokenise', d: '“Transformers read…” → Transform · ers · read …', icon: 'file', kind: 'data' }, { h: 'Embed', d: 'each token → a vector of numbers', icon: 'vector', kind: 'ai' }, { h: 'Add positions', d: 'so word order is not lost', icon: 'layers', kind: 'ctl' }],
     next: { label: 'Then', title: 'Attention', text: 'the vectors start talking to each other' },
     notes: { time: '30 s', say: 'Recap before the main event.', explain: 'From here on, the Transformer only ever sees a grid of numbers: one row per token.' },
   }));

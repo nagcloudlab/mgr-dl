@@ -11,7 +11,7 @@
     notes: { time: '2 min', say: 'Blue numbers: input weights, all 1. Brown: biases 0, −2, −4. Black: output weights 2, −1, −1.', explain: 'The output neuron has no activation: it can produce any number, which is what we want for a score.' },
   }));
   {
-    const R = [[1, 0, 2, C.data], [2, 2, -1, C.ctl], [3, 4, -1, C.ok]], W = 1720, H = 760, PX = 350, PW = 470, PH = 160, SX = 1095, SY = 380;
+    const R = [[1, 0, 2, C.data], [2, 2, -1, C.ctl], [3, 4, -1, C.ok]], W = 1720, H = 760, PX = 350, PW = 470, PH = 160, SX = 1165, SY = 380;
     let s = '';
     R.forEach(([n, k, w, c], i) => {
       const cy = 130 + i * 250, base = cy + 70, X = (x) => PX + x / 6 * PW, Y = (y) => base - y * 24;
@@ -20,15 +20,16 @@
       g += `<rect x="${X(k)}" y="${base - PH}" width="${X(6) - X(k)}" height="${PH}" style="fill:${c};opacity:.08"/>` + txt((X(k) + X(6)) / 2 - (k ? 0 : 60), base - PH + 34, 'ON', { size: 26, w: 600, fill: c });
       g += `<line x1="${X(0)}" y1="${base}" x2="${X(6)}" y2="${base}" style="stroke:${C.faint};stroke-width:2.5"/>` + [0, 2, 4, 6].map((x) => txt(X(x), base + 30, String(x), { size: 22, w: 500, fill: C.muted })).join('');
       g += `<path d="M${X(0)} ${base}L${X(k)} ${base}L${X(6)} ${Y(6 - k)}" style="fill:none;stroke:${c};stroke-width:7;stroke-linejoin:round;stroke-linecap:round"/><circle cx="${X(k)}" cy="${base}" r="11" style="fill:${c}"/>`;
-      const wx = 930, wc = w > 0 ? C.ok : C.fail;
-      g += `<path class="ar" d="M${X(6) + 14} ${cy}L${wx - 58} ${cy}" style="stroke:${C.faint};stroke-width:3;fill:none"/>`;
-      g += `<rect x="${wx - 54}" y="${cy - 32}" width="108" height="64" rx="32" style="fill:#fff;stroke:${wc};stroke-width:3.5"/>` + txt(wx, cy + 11, `× ${num(w)}`, { size: 30, w: 600, fill: wc, mono: true });
-      g += `<path class="ar data" d="M${wx + 56} ${cy}L${SX - 62} ${SY + (cy - SY) * 0.25}" marker-end="url(#dg-h-data)"/>`;
+      const wx = 960, wc = w > 0 ? C.ok : C.fail;
+      g += `<path class="ar" d="M${X(6) + 14} ${cy}L${wx - 104} ${cy}" style="stroke:${C.faint};stroke-width:3;fill:none"/>`;
+      g += `<rect x="${wx - 100}" y="${cy - 44}" width="200" height="88" rx="14" style="fill:#fff;stroke:${wc};stroke-width:3.5"/>` + txt(wx, cy - 6, `weight ${w > 0 ? '+' : ''}${num(w)}`, { size: 28, w: 600, fill: wc }) + txt(wx, cy + 28, w > 0 ? `adds ${w} × H${n}` : `subtracts H${n}`, { size: 24, w: 500, fill: wc });
+      { const dx = SX - (wx + 102), dy = SY - cy, L = Math.hypot(dx, dy), ex = SX - dx / L * 68, ey = SY - dy / L * 68;
+        g += `<path class="ar data" d="M${wx + 102} ${cy}L${ex.toFixed(1)} ${ey.toFixed(1)}" marker-end="url(#dg-h-data)"/>`; }
       s += `<g${st(i + 1)}>${g}</g>`;
     });
-    const OX = 1230, OW = 470, OB = 560, OXf = (x) => OX + x / 6 * OW, OY = (y) => OB - y * 46, f = (x) => fwd(x).y;
+    const OX = 1310, OW = 400, OB = 560, OXf = (x) => OX + x / 6 * OW, OY = (y) => OB - y * 46, f = (x) => fwd(x).y;
     let o = `<circle cx="${SX}" cy="${SY}" r="58" style="fill:#fff;stroke:${C.ai};stroke-width:4"/>` + txt(SX, SY + 16, 'Σ', { size: 50, w: 600, fill: C.ai });
-    o += txt(SX, SY + 96, '+ bias 0', { size: 22, w: 500, fill: C.muted }) + `<path class="ar ai" d="M${SX + 62} ${SY}L${OX - 20} ${SY}" marker-end="url(#dg-h-ai)"/>`;
+    o += txt(SX + 55, SY + 100, 'add them up', { size: 24, w: 600, fill: C.ai }) + txt(SX + 55, SY + 130, '(+ bias 0)', { size: 22, w: 500, fill: C.muted }) + `<path class="ar ai" d="M${SX + 62} ${SY}L${OX - 20} ${SY}" marker-end="url(#dg-h-ai)"/>`;
     o += `<line x1="${OX}" y1="${OB}" x2="${OX + OW}" y2="${OB}" style="stroke:${C.faint};stroke-width:2.5"/>` + [0, 2, 4, 6].map((x) => txt(OXf(x), OB + 30, String(x), { size: 22, w: 500, fill: C.muted })).join('');
     o += `<path d="${[0, 2, 4, 6].map((x, i) => (i ? 'L' : 'M') + OXf(x) + ' ' + OY(f(x))).join('')}" style="fill:none;stroke:${C.ai};stroke-width:7;stroke-linejoin:round"/>` + DATA.map(([x, y]) => `<circle cx="${OXf(x)}" cy="${OY(y)}" r="9" style="fill:#fff;stroke:${C.navy};stroke-width:3"/>`).join('');
     o += txt(OX + OW / 2, OY(6) - 40, 'ŷ = 2·H1 − H2 − H3', { size: 30, w: 600, fill: C.ai, mono: true }) + txt(OX + OW / 2, OB + 70, 'study hours x', { size: 22, w: 500, fill: C.muted });
